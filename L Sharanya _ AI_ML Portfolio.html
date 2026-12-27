@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L Sharanya | AI/ML Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of L Sharanya, a B.Tech AI/ML student at VIT-AP. Browse AI projects such as EEG stress detection, precision farming and image captioning, filter skills, and find contact links. Looks like a developer portfolio with an animated neural-network hero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FB;--surface:#FFFFFF;--ink:#1B1740;--muted:#55527A;--line:#DAD8EC;
+  --accent:#B4236B;--gold:#E59A00;--teal:#0F766E;--node:#1B1740;--on-accent:#FFFFFF;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14112B;--surface:#1E1A3F;--ink:#F1EFFF;--muted:#B5B1DB;--line:#352F66;
+  --accent:#FF7AB6;--gold:#FFC24D;--teal:#5EEAD4;--node:#F1EFFF;--on-accent:#14112B;}}
+:root[data-theme="dark"]{
+  --bg:#14112B;--surface:#1E1A3F;--ink:#F1EFFF;--muted:#B5B1DB;--line:#352F66;
+  --accent:#FF7AB6;--gold:#FFC24D;--teal:#5EEAD4;--node:#F1EFFF;--on-accent:#14112B;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav b{font-weight:800;font-size:19px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav li a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
+nav li a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px;flex:none}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:96px;padding-bottom:96px;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.hero h1{font-size:clamp(44px,9vw,104px);line-height:.98;margin:0 0 20px;font-weight:800;letter-spacing:-.03em}
+.hero p.lead{font-size:clamp(18px,2.4vw,24px);max-width:36ch;margin:0 0 12px;color:var(--ink)}
+.hero p.sub{max-width:56ch;color:var(--muted);margin:0 0 32px}
+.type{color:var(--accent);font-weight:600;min-height:1.6em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{transform:translateY(-2px)}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:32px}
+.fact{border-left:4px solid var(--gold);padding:4px 0 4px 16px}
+.fact b{display:block;font-size:30px;line-height:1.2}
+.fact span{color:var(--muted);font-size:15px}
+.projects{display:grid;gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.proj:nth-child(1){border-top:5px solid var(--accent)}
+.proj:nth-child(2){border-top:5px solid var(--teal)}
+.proj:nth-child(3){border-top:5px solid var(--gold)}
+.proj:nth-child(4){border-top:5px solid var(--ink)}
+.proj h3{margin:0 0 6px;font-size:23px}
+.proj .what{margin:0 0 14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.more{display:none;margin:0 0 14px;padding-left:20px}
+.proj.open .more{display:block}
+.toggle{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;align-content:flex-start}
+.chip{padding:9px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-weight:600}
+.chip.new{border-color:var(--accent)}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--line)}
+.timeline li{position:relative;margin-bottom:30px}
+.timeline li::before{content:"";position:absolute;left:-35px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+.timeline b{font-size:19px}
+.timeline span{display:block;color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.stage h3{margin:0 0 8px}
+.stage p{margin:0;color:var(--muted)}
+.contact a.big{display:block;font-size:clamp(22px,4.5vw,40px);font-weight:800;text-decoration:none;word-break:break-all;margin:0 0 20px}
+.contact a.big:hover{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:32px 0;color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--accent);z-index:30}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.why div{border-top:4px solid var(--teal);padding-top:14px}
+.why h3{margin:0 0 6px;font-size:21px}
+.why p{margin:0;color:var(--muted)}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+.sl{margin-bottom:16px}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.sl input{width:100%;accent-color:var(--accent)}
+.meter{height:14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:12px 0}
+#fill{height:100%;width:50%;background:var(--accent);transition:width .25s,background .25s}
+#lvl{font-size:40px;font-weight:800;line-height:1.1;margin:0}
+.note{font-size:14px;color:var(--muted)}
+.form{display:grid;gap:12px;max-width:520px;margin:0 0 24px}
+.form input,.form textarea{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.form button{cursor:pointer;font:inherit}
+.code{display:inline-block;margin-top:10px;margin-left:18px;font-weight:600;color:var(--ink)}
+.flow{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;counter-reset:s}
+.flow li{counter-increment:s;border-top:4px solid var(--accent);padding-top:8px}
+.flow li::before{content:counter(s);display:block;font-weight:800;font-size:26px;color:var(--accent)}
+.flow b{display:block}
+.flow span{color:var(--muted);font-size:15px}
+.why-box{border-left:4px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 36px;max-width:70ch}
+.cr{display:grid;grid-template-columns:62px 1fr 40px;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.ct{position:relative;height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.ct::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--muted)}
+.ct i{position:absolute;top:0;bottom:0;border-radius:6px}
+.cr b{text-align:right}
+.report{margin-top:14px;padding:14px 16px;border-left:4px solid var(--teal);background:var(--bg);border-radius:6px;font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:0 0 40px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.mod:nth-child(1){border-top:5px solid var(--teal)}
+.mod:nth-child(2){border-top:5px solid var(--accent)}
+.mod:nth-child(3){border-top:5px solid var(--gold)}
+.mod:nth-child(4){border-top:5px solid var(--ink)}
+.mod h3{margin:0 0 4px;font-size:21px}
+.mod .how{font-weight:600;color:var(--teal);margin:0 0 10px;font-size:15px}
+.mod p{margin:0 0 8px;color:var(--muted);font-size:16px}
+.mod .res{color:var(--ink);font-weight:600}
+#fout p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Main"><div class="wrap">
+  <b>L Sharanya</b>
+  <ul>
+    <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#demo">Live demo</a></li><li><a href="#agro">Agro AI</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button id="theme" aria-label="Switch between light and dark theme" title="Switch theme">◐</button>
+</div></nav>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>L Sharanya</h1>
+    <p class="lead">I build AI that helps people: from stress detection to smarter farming.</p>
+    <p class="type" id="type" aria-live="off"></p>
+    <p class="sub">B.Tech student in Computer Science (AI &amp; ML) at VIT-AP. Move your cursor over the network behind me.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="#demo">Try the live demo</a>
+      <a class="btn" href="https://github.com/LSharanya" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="intro">I am a Computer Science student who enjoys turning machine learning ideas into working products. I write Python and Java, build deep learning models, and create web interfaces with HTML, CSS and JavaScript. I am looking for an entry-level role where I can learn fast and ship useful work.</p>
+  <div class="facts">
+    <div class="fact"><b id="cg" data-to="8.76">0</b><span>CGPA at VIT-AP</span></div>
+    <div class="fact"><b>4</b><span>projects built</span></div>
+    <div class="fact"><b>IBM</b><span>Generative AI certified</span></div>
+    <div class="fact"><b>Kuchipudi</b><span>Diploma in classical dance</span></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2>What I bring to a team</h2>
+  <p class="intro">Three things you can see in my work.</p>
+  <div class="why">
+    <div><h3>I finish what I start</h3><p>My EEG project goes from raw brain signals to a deep learning model to a chatbot that explains the result in plain language.</p></div>
+    <div><h3>I pick up tools quickly</h3><p>PyTorch, TensorFlow, Hugging Face, FAISS and Ollama across four projects, plus an IBM Generative AI certification.</p></div>
+    <div><h3>I lead and communicate</h3><p>As Event Manager of a dance club, I coordinated performances and rehearsals for cultural events at VIT-AP.</p></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="intro">Select “Show details” on any project to see what I built.</p>
+  <div class="projects">
+    <article class="proj">
+      <h3>EEG-Based Stress Detection</h3>
+      <p class="what">A deep learning model that reads brain signals and rates stress as Low, Moderate or High.</p>
+      <ul class="tags"><li>Python</li><li>PyTorch</li><li>Deep Learning</li><li>RAG</li><li>FAISS</li><li>Ollama</li></ul>
+      <ul class="more">
+        <li>Uses five EEG frequency bands and concept bottlenecks to show which signal patterns matter.</li>
+        <li>Includes a RAG-based chatbot that writes simple stress reports and well-being suggestions.</li>
+      </ul>
+      <button class="toggle" aria-expanded="false">Show details</button>
+    </article>
+    <article class="proj">
+      <h3>Agro AI: Precision Farming</h3>
+      <p class="what">An AI system that helps farmers decide what to grow and how to care for it.</p>
+      <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>CNN</li><li>Scikit-learn</li></ul>
+      <ul class="more">
+        <li>Models for plant disease detection, crop recommendation, fertilizer suggestion and yield prediction.</li>
+        <li>Recommendations use soil nutrients, temperature, humidity and rainfall data.</li>
+      </ul>
+      <button class="toggle" aria-expanded="false">Show details</button>
+    </article>
+    <article class="proj">
+      <h3>Image-to-Caption Generator</h3>
+      <p class="what">Upload a picture and get a written description of it.</p>
+      <ul class="tags"><li>Python</li><li>BLIP</li><li>Hugging Face Transformers</li></ul>
+      <ul class="more">
+        <li>Built on the pretrained BLIP model to understand images and generate captions.</li>
+      </ul>
+      <button class="toggle" aria-expanded="false">Show details</button>
+    </article>
+    <article class="proj">
+      <h3>Hotel Management System</h3>
+      <p class="what">A Java application for room bookings, customer records, food orders and billing.</p>
+      <ul class="tags"><li>Java</li><li>OOP</li></ul>
+      <ul class="more">
+        <li>Billing feature calculates each customer’s total expenses.</li>
+        <li>Code is organised with inheritance, encapsulation and method overloading.</li>
+      </ul>
+      <button class="toggle" aria-expanded="false">Show details</button>
+    </article>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2>EEG stress detection, explained</h2>
+  <p class="intro">My model does not just output a label. It shows why it reached that answer and explains it in plain language. Here is how the pipeline works.</p>
+  <ol class="flow">
+    <li><b>EEG signal</b><span>Raw brain activity recorded from the scalp.</span></li>
+    <li><b>Five frequency bands</b><span>Delta, theta, alpha, beta and gamma are separated out.</span></li>
+    <li><b>Concept bottleneck</b><span>The model first scores human-readable patterns, then decides from them.</span></li>
+    <li><b>Stress level</b><span>Low, Moderate or High, built from those patterns.</span></li>
+    <li><b>RAG chatbot</b><span>FAISS retrieval and Ollama write a simple report with well-being tips.</span></li>
+  </ol>
+  <p class="why-box"><b>Why explainability matters:</b> in a health setting, a stress score nobody can question is hard to trust. Because the decision passes through named concepts, a person can see which signals pushed the result up or down.</p>
+  <h3>Try the idea yourself</h3>
+  <p class="intro">Move the five brain-wave sliders. The bars show how each band pushed the result, and the report below is written the way my chatbot would explain it.</p>
+  <div class="demo">
+    <div id="sliders"></div>
+    <div aria-live="polite">
+      <p class="note">Estimated stress level</p>
+      <p id="lvl">Moderate</p>
+      <div class="meter"><div id="fill"></div></div>
+      <div id="contrib"></div>
+      <p id="driver"></p>
+      <p id="tip"></p>
+      <div class="report" id="report"></div>
+      <p class="note">This is a simple illustration of the idea, not my trained PyTorch model.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="agro"><div class="wrap">
+  <h2>Agro AI, explained</h2>
+  <p class="intro">Four models work together to give a farmer clear next steps, starting from a soil test, a leaf photo and the local weather.</p>
+  <ol class="flow">
+    <li><b>Farmer input</b><span>Soil test (N, P, K, pH), crop images, temperature and rainfall.</span></li>
+    <li><b>Preprocessing</b><span>Soil and weather data scaled with StandardScaler. Images resized to 64×64 and converted to RGB.</span></li>
+    <li><b>Trained AI models</b><span>Four models analyse the cleaned data.</span></li>
+    <li><b>Recommendations</b><span>Predictions and advice the farmer can act on.</span></li>
+  </ol>
+  <div class="mods">
+    <div class="mod"><h3>Crop recommendation</h3><p class="how">Random Forest Classifier</p><p>Takes N, P, K, temperature, humidity and rainfall, then predicts the best crop plus three alternatives with confidence scores.</p><p class="res">Accuracy: 85–92%</p></div>
+    <div class="mod"><h3>Disease detection</h3><p class="how">CNN in TensorFlow and Keras</p><p>Leaf images are resized, augmented and classified as fungal, bacterial or viral infections.</p><p class="res">Confidence above 90%</p></div>
+    <div class="mod"><h3>Yield prediction</h3><p class="how">Random Forest Regressor</p><p>Uses soil data, crop type and weather, trained on historical agricultural data, to estimate the expected yield.</p><p class="res">Output in kg/ha</p></div>
+    <div class="mod"><h3>Fertilizer advisor</h3><p class="how">Rule-based system</p><p>Compares current NPK levels with optimal ranges and suggests specific fertilizers to balance the soil.</p><p class="res">Try it below</p></div>
+  </div>
+  <h3>Try the fertilizer advisor</h3>
+  <p class="intro">Set the soil’s N, P and K levels and see the advice. The ranges here are examples for illustration. A real advisor uses ranges for each crop.</p>
+  <div class="demo">
+    <div id="fsl"></div>
+    <div id="fout" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="intro">Filter by area to see what I work with.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter skills"></div>
+  <div class="chips" id="chips" aria-live="polite"></div>
+</div></section>
+
+<section id="education"><div class="wrap two">
+  <div>
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li><b>B.Tech, Computer Science and Engineering (AIML)</b><span>Vellore Institute of Technology, AP · 2023–27 · 8.76 CGPA</span></li>
+      <li><b>Junior college</b><span>Sri Chaithanya Junior College, Madhapur, Hyderabad · 2021–23 · 97.9%</span></li>
+      <li><b>High school</b><span>Chanakya High School, Wanaparthy, Telangana · 2020–21 · 10.0 CGPA</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Beyond code</h2>
+    <div class="stage">
+      <h3>Event Manager, Beat the Heat Dance Club</h3>
+      <p>Coordinated performances, managed rehearsals and organised cultural events at VIT-AP. Years of Kuchipudi training taught me discipline, teamwork and leading a group under a deadline.</p>
+    </div>
+    <p class="intro" style="margin-top:20px">Languages: Telugu (native), English (proficient)</p>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s work together</h2>
+  <p class="intro">I am open to entry-level roles in AI, machine learning and software development.</p>
+  <a class="big" href="mailto:lagishettysharanya5@gmail.com">lagishettysharanya5@gmail.com</a>
+  <div class="form">
+    <input id="fn" placeholder="Your name" aria-label="Your name">
+    <textarea id="fm" rows="3" placeholder="What would you like to talk about?" aria-label="Message"></textarea>
+    <button type="button" id="send" class="btn main">Send me an email</button>
+  </div>
+  <div class="links">
+    <a class="btn main" href="https://www.linkedin.com/in/l-sharanya-97ba28290" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/LSharanya" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="tel:+917013086808">Call +91 70130 86808</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 L Sharanya · Wanaparthy, Telangana</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Theme toggle (kept in memory only)
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#14112B';
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  // Typing line
+  var roles=['AI & Machine Learning','Deep Learning','Generative AI','Python & Java','Web: HTML, CSS, JavaScript'];
+  var t=document.getElementById('type');
+  if(reduce){t.textContent='Focus: '+roles.join(', ');}
+  else{
+    var r=0,c=0,del=false;
+    (function tick(){
+      var w=roles[r];
+      t.textContent='Focus: '+w.slice(0,c)+'|';
+      if(!del&&c<w.length){c++;setTimeout(tick,70);}
+      else if(!del){del=true;setTimeout(tick,1400);}
+      else if(c>0){c--;setTimeout(tick,35);}
+      else{del=false;r=(r+1)%roles.length;setTimeout(tick,300);}
+    })();
+  }
+
+  // Neural network canvas
+  var cv=document.getElementById('net'),ctx=cv.getContext('2d'),nodes=[],mouse={x:-999,y:-999},W,H;
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim();}
+  function size(){
+    var b=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var n=Math.max(28,Math.min(70,Math.floor(W*H/14000)));
+    nodes=[];
+    for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var ink=css('--node'),acc=css('--accent');
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i];
+      if(!reduce){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+      for(var j=i+1;j<nodes.length;j++){
+        var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){ctx.globalAlpha=(1-d/130)*.25;ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      }
+      var md=Math.hypot(a.x-mouse.x,a.y-mouse.y),near=md<150;
+      if(near){ctx.globalAlpha=(1-md/150)*.9;ctx.strokeStyle=acc;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+      ctx.globalAlpha=near?1:.55;ctx.fillStyle=near?acc:ink;
+      ctx.beginPath();ctx.arc(a.x,a.y,near?4:2.5,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('mousemove',function(e){var b=cv.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top;if(reduce)draw();});
+  hero.addEventListener('mouseleave',function(){mouse.x=mouse.y=-999;});
+  window.addEventListener('resize',function(){size();if(reduce)draw();});
+  size();draw();
+
+  // CGPA count-up
+  var cg=document.getElementById('cg'),to=parseFloat(cg.dataset.to);
+  function count(){
+    if(reduce){cg.textContent=to.toFixed(2);return;}
+    var s=null;
+    (function step(ts){s=s||ts;var p=Math.min((ts-s)/1200,1);cg.textContent=(to*p).toFixed(2);if(p<1)requestAnimationFrame(step);})(performance.now());
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){count();io.disconnect();}});
+    io.observe(cg);
+  }else{cg.textContent=to.toFixed(2);}
+
+  // Project details
+  document.querySelectorAll('.toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var p=btn.closest('.proj'),open=p.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);btn.textContent=open?'Hide details':'Show details';
+    });
+  });
+
+  // Skills filter
+  var skills={
+    'Programming':['Java','Python','SQL'],
+    'AI & ML':['Machine Learning Algorithms','Scikit-learn','NumPy','Pandas','Generative AI','Prompt Engineering','Deep Learning','PyTorch','TensorFlow','Keras'],
+    'Web':['HTML','CSS','JavaScript'],
+    'Core CS':['Data Structures and Algorithms','Object-Oriented Programming','Operating Systems'],
+    'Tools':['Jupyter Notebook','VS Code','MS Excel','MS Word','MS PowerPoint'],
+    'People':['Communication','Team Collaboration','Leadership','Event Management']
+  };
+  var tabs=document.getElementById('tabs'),chips=document.getElementById('chips'),cats=['All'].concat(Object.keys(skills));
+  function show(cat){
+    chips.innerHTML='';
+    cats.slice(1).forEach(function(k){
+      if(cat!=='All'&&cat!==k)return;
+      skills[k].forEach(function(s){
+        var d=document.createElement('span');d.className='chip'+(s==='JavaScript'?' new':'');d.textContent=s;chips.appendChild(d);
+      });
+    });
+    tabs.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-pressed',b.textContent===cat);});
+  }
+  cats.forEach(function(k){
+    var b=document.createElement('button');b.className='tab';b.textContent=k;
+    b.addEventListener('click',function(){show(k);});tabs.appendChild(b);
+  });
+  show('All');
+
+  // Project code links
+  document.querySelectorAll('.proj').forEach(function(p){
+    var a=document.createElement('a');a.className='code';a.href='https://github.com/LSharanya';a.target='_blank';a.rel='noopener';a.textContent='View code on GitHub';
+    p.appendChild(a);
+  });
+
+  // Scroll progress
+  var bar=document.getElementById('bar');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+  },{passive:true});
+
+  // EEG demo
+  var bands=[['Delta','0.5–4 Hz',50],['Theta','4–8 Hz',50],['Alpha','8–13 Hz',50],['Beta','13–30 Hz',50],['Gamma','30+ Hz',50]];
+  var w={Delta:0,Theta:.1,Alpha:-.5,Beta:.5,Gamma:.3},vals={},box=document.getElementById('sliders');
+  bands.forEach(function(b){
+    vals[b[0]]=b[2];
+    var d=document.createElement('div');d.className='sl';
+    d.innerHTML='<label for="s'+b[0]+'"><span>'+b[0]+' ('+b[1]+')</span><span id="v'+b[0]+'">'+b[2]+'</span></label><input type="range" id="s'+b[0]+'" min="0" max="100" value="'+b[2]+'">';
+    box.appendChild(d);
+    d.querySelector('input').addEventListener('input',function(e){
+      vals[b[0]]=+e.target.value;document.getElementById('v'+b[0]).textContent=e.target.value;calc();
+    });
+  });
+  function calc(){
+    var s=30,top='',max=0;
+    Object.keys(w).forEach(function(k){
+      var c=w[k]*vals[k];s+=c;
+      if(Math.abs(c)>max){max=Math.abs(c);top=k;}
+    });
+    s=Math.max(0,Math.min(100,Math.round(s)));
+    var L=s<35?'Low':s<65?'Moderate':'High';
+    var tips={Low:'You look calm. Keep up your current routine.',Moderate:'Take a short break and a few slow breaths.',High:'Pause, stretch and rest. If stress stays high, talk to someone you trust.'};
+    var col={Low:'var(--teal)',Moderate:'var(--gold)',High:'var(--accent)'};
+    document.getElementById('lvl').textContent=L+' ('+s+'/100)';
+    var f=document.getElementById('fill');f.style.width=s+'%';f.style.background=col[L];
+    document.getElementById('driver').textContent='Biggest driver: '+top+' band';
+    document.getElementById('tip').textContent=tips[L];
+    var h='';
+    Object.keys(w).forEach(function(k){
+      var c=w[k]*vals[k],p=Math.min(50,Math.abs(c));
+      h+='<div class="cr"><span>'+k+'</span><div class="ct"><i style="'+(c>=0?'left:50%;':'right:50%;')+'width:'+p+'%;background:'+(c>=0?'var(--accent)':'var(--teal)')+'"></i></div><b>'+(c>0?'+':'')+Math.round(c)+'</b></div>';
+    });
+    document.getElementById('contrib').innerHTML='<p class="note">Pink bars raise stress, teal bars lower it.</p>'+h;
+    document.getElementById('report').innerHTML='<b>Sample chatbot report</b><br>Your stress level looks '+L.toLowerCase()+'. The '+top+' band had the biggest effect and it '+(w[top]>=0?'raised':'lowered')+' the score. '+tips[L];
+  }
+  calc();
+
+  // Fertilizer advisor demo
+  var fr={N:[50,100,'urea'],P:[30,60,'single super phosphate'],K:[40,80,'muriate of potash']},fv={N:40,P:45,K:90},fb=document.getElementById('fsl');
+  Object.keys(fr).forEach(function(k){
+    var d=document.createElement('div');d.className='sl';
+    d.innerHTML='<label for="f'+k+'"><span>'+k+' level</span><span id="fv'+k+'">'+fv[k]+'</span></label><input type="range" id="f'+k+'" min="0" max="140" value="'+fv[k]+'">';
+    fb.appendChild(d);
+    d.querySelector('input').addEventListener('input',function(e){fv[k]=+e.target.value;document.getElementById('fv'+k).textContent=e.target.value;fcalc();});
+  });
+  function fcalc(){
+    var h='';
+    Object.keys(fr).forEach(function(k){
+      var r=fr[k],v=fv[k],t;
+      if(v<r[0])t='<b>'+k+' is low.</b> Add '+r[2]+'.';
+      else if(v>r[1])t='<b>'+k+' is high.</b> Hold back on '+r[2]+'.';
+      else t='<b>'+k+' is balanced.</b> No change needed.';
+      h+='<p>'+t+'</p>';
+    });
+    document.getElementById('fout').innerHTML=h;
+  }
+  fcalc();
+
+  // Contact button
+  document.getElementById('send').addEventListener('click',function(){
+    var n=document.getElementById('fn').value,m=document.getElementById('fm').value;
+    window.location.href='mailto:lagishettysharanya5@gmail.com?subject='+encodeURIComponent('Hello from '+(n||'your portfolio'))+'&body='+encodeURIComponent(m);
+  });
+})();
+</script>
+</body>
+</html>
